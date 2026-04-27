@@ -1,0 +1,414 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SourceType {
+  CSV
+  TRANSCRIPT
+  SURVEY
+  REVIEW
+  TICKET
+  OTHER
+}
+
+enum UploadStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum JobType {
+  INGEST
+  CLUSTER
+  SUMMARY
+  EMBED
+  RESEARCH
+}
+
+enum JobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum SurveyStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+enum SurveyQuestionType {
+  SHORT_TEXT
+  LONG_TEXT
+  SINGLE_CHOICE
+  MULTIPLE_CHOICE
+  RATING
+  NPS
+}
+
+enum InsightType {
+  THEME
+  TREND
+  SENTIMENT
+}
+
+enum ExportStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users          User[]
+  uploads        Upload[]
+  feedbackItems  FeedbackItem[]
+  clusters       Cluster[]
+  surveys        Survey[]
+  surveyAnswers  SurveyAnswer[]
+  surveyResponses SurveyResponse[]
+  processingJobs ProcessingJob[]
+  insights       Insight[]
+  exportJobs     ExportJob[]
+  chatSessions   ChatSession[]
+  chatMessages   ChatMessage[]
+  retrievalTraces RetrievalTrace[]
+  promptVersions PromptVersion[]
+  evalEvents     EvalEvent[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model Upload {
+  id          String       @id @default(cuid())
+  fileName    String
+  sourceType  SourceType
+  status      UploadStatus @default(PENDING)
+  rawContent  String
+  startedAt   DateTime?
+  completedAt DateTime?
+  error       String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  feedbackItems FeedbackItem[]
+  jobs          ProcessingJob[]
+
+  @@index([companyId, createdAt])
+}
+
+model FeedbackItem {
+  id              String    @id @default(cuid())
+  sourceType      SourceType
+  sourceUploadId  String?
+  externalId      String?
+  text            String
+  customerSegment String?
+  occurredAt      DateTime?
+  sentiment       Float?
+  embedding       Json?
+  summary         String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  sourceUpload Upload?  @relation(fields: [sourceUploadId], references: [id], onDelete: SetNull)
+  cluster      Cluster? @relation(fields: [clusterId], references: [id], onDelete: SetNull)
+  clusterId    String?
+  evidence     ClusterEvidence[]
+  surveyAnswer SurveyAnswer?
+
+  @@index([companyId, clusterId])
+  @@index([companyId, createdAt])
+}
+
+model Cluster {
+  id               String   @id @default(cuid())
+  aiLabel          String
+  userLabel        String?
+  summary          String
+  frequency        Int      @default(0)
+  severityScore    Float    @default(0)
+  trendScore       Float    @default(0)
+  confidence       Float    @default(0)
+  affectedSegments Json?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  feedbackItems FeedbackItem[]
+  evidence      ClusterEvidence[]
+  insights      Insight[]
+
+  @@unique([companyId, aiLabel])
+  @@index([companyId, frequency])
+}
+
+model ClusterEvidence {
+  id         String   @id @default(cuid())
+  clusterId  String
+  feedbackId String
+  quote      String
+  createdAt  DateTime @default(now())
+
+  cluster  Cluster      @relation(fields: [clusterId], references: [id], onDelete: Cascade)
+  feedback FeedbackItem @relation(fields: [feedbackId], references: [id], onDelete: Cascade)
+}
+
+model ProcessingJob {
+  id          String    @id @default(cuid())
+  type        JobType
+  status      JobStatus @default(PENDING)
+  payload     Json
+  attempts    Int       @default(0)
+  lastError   String?
+  startedAt   DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  uploadId String?
+  upload   Upload? @relation(fields: [uploadId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, status, createdAt])
+}
+
+model Survey {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  status      SurveyStatus @default(DRAFT)
+  publicId    String       @unique @default(cuid())
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  publishedAt DateTime?
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  questions SurveyQuestion[]
+  responses SurveyResponse[]
+  answers   SurveyAnswer[]
+  insights  Insight[]
+
+  @@index([companyId, createdAt])
+}
+
+model SurveyQuestion {
+  id         String             @id @default(cuid())
+  surveyId   String
+  orderIndex Int
+  type       SurveyQuestionType
+  label      String
+  required   Boolean            @default(false)
+  options    Json?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+
+  survey  Survey         @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  answers SurveyAnswer[]
+
+  @@index([surveyId, orderIndex])
+}
+
+model SurveyResponse {
+  id          String   @id @default(cuid())
+  surveyId    String
+  companyId   String
+  startedAt   DateTime @default(now())
+  submittedAt DateTime @default(now())
+  completed   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  survey  Survey         @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  company Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  answers SurveyAnswer[]
+
+  @@index([companyId, submittedAt])
+  @@index([surveyId, submittedAt])
+}
+
+model SurveyAnswer {
+  id            String   @id @default(cuid())
+  surveyId      String
+  responseId    String
+  questionId    String
+  companyId     String
+  textValue     String?
+  choiceValues  Json?
+  numericValue  Float?
+  sentiment     Float?
+  embedding     Json?
+  createdAt     DateTime @default(now())
+
+  survey   Survey         @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  response SurveyResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  question SurveyQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  company  Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  feedbackItemId String?       @unique
+  feedbackItem   FeedbackItem? @relation(fields: [feedbackItemId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, createdAt])
+  @@index([surveyId, questionId])
+}
+
+model Insight {
+  id        String      @id @default(cuid())
+  title     String
+  summary   String
+  type      InsightType
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  surveyId String?
+  survey   Survey? @relation(fields: [surveyId], references: [id], onDelete: SetNull)
+
+  clusterId String?
+  cluster   Cluster? @relation(fields: [clusterId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, createdAt])
+  @@unique([companyId, clusterId, type])
+}
+
+model ExportJob {
+  id          String       @id @default(cuid())
+  companyId   String
+  type        String
+  status      ExportStatus @default(PENDING)
+  payload     Json?
+  storageKey  String?
+  lastError   String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  completedAt DateTime?
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+model PromptVersion {
+  id           String   @id @default(cuid())
+  companyId    String
+  name         String
+  version      Int
+  systemPrompt String
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, name, version])
+  @@index([companyId, name, active])
+}
+
+model ChatSession {
+  id          String   @id @default(cuid())
+  companyId   String
+  userId      String
+  title       String?
+  lastMessageAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  messages ChatMessage[]
+  traces   RetrievalTrace[]
+
+  @@index([companyId, createdAt])
+  @@index([companyId, lastMessageAt])
+}
+
+model ChatMessage {
+  id          String      @id @default(cuid())
+  companyId   String
+  sessionId   String
+  role        MessageRole
+  content     String
+  citations   Json?
+  metadata    Json?
+  createdAt   DateTime    @default(now())
+
+  company Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, createdAt])
+  @@index([sessionId, createdAt])
+}
+
+model RetrievalTrace {
+  id              String   @id @default(cuid())
+  companyId       String
+  sessionId       String?
+  query           String
+  queryEmbedding  Json?
+  context         Json
+  citations       Json?
+  promptVersion   String
+  model           String?
+  answer          String?
+  latencyMs       Int?
+  createdAt       DateTime @default(now())
+
+  company Company      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  session ChatSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, createdAt])
+}
+
+model EvalEvent {
+  id              String   @id @default(cuid())
+  companyId       String
+  retrievalTraceId String?
+  kind            String
+  score           Float?
+  payload         Json?
+  createdAt       DateTime @default(now())
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, createdAt])
+  @@index([retrievalTraceId])
+}

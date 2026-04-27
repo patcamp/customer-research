@@ -1,0 +1,61 @@
+id,source_type,text,customer_segment,date
+1,REVIEW,"The new dashboard is clean, but loading takes 12 seconds every morning.",SMB,2026-04-01
+2,TICKET,"Export to CSV fails with a timeout when I filter by region.",Enterprise,2026-04-02
+3,SURVEY,"Love the reporting layout, but I cannot find weekly trend comparison quickly.",Mid-Market,2026-04-02
+4,TRANSCRIPT,"Our support team keeps asking for bulk tag editing. Doing it one by one is painful.",Enterprise,2026-04-03
+5,REVIEW,"Search is great when it works, but it misses obvious keyword matches.",SMB,2026-04-03
+6,TICKET,"Login via SSO randomly redirects me back to sign in page.",Enterprise,2026-04-04
+7,SURVEY,"Please add a way to rename AI clusters in one click from the list view.",Mid-Market,2026-04-04
+8,REVIEW,"The app feels much faster than last month, nice improvement.",SMB,2026-04-05
+9,TICKET,"I need evidence quotes grouped by customer segment before I present to leadership.",Enterprise,2026-04-05
+10,TRANSCRIPT,"Sentiment trend chart helped us catch a churn risk early. Keep that.",Mid-Market,2026-04-06
+11,REVIEW,"Notifications are noisy. I get too many duplicate alerts for the same issue.",SMB,2026-04-06
+12,TICKET,"Cannot upload large CSV files above 10MB. It hangs forever.",Enterprise,2026-04-07
+13,SURVEY,"Would like confidence score explanations so teams trust the clusters.",Mid-Market,2026-04-07
+14,REVIEW,"Feature request: compare this week versus last week at the segment level.",SMB,2026-04-08
+15,TRANSCRIPT,"Multiple customers said billing support response times are too slow.",Enterprise,2026-04-08
+16,TICKET,"The filter drawer closes unexpectedly when I scroll.",SMB,2026-04-09
+17,SURVEY,"Onboarding docs are clear, but initial data mapping is still confusing.",Mid-Market,2026-04-09
+18,REVIEW,"Dark text on green chips is hard to read for me.",SMB,2026-04-10
+19,TICKET,"Need API access to push support tickets directly every hour.",Enterprise,2026-04-10
+20,TRANSCRIPT,"Customers keep asking for PDF briefs they can share with execs.",Mid-Market,2026-04-11
+21,REVIEW,"The AI summary is helpful but sometimes too generic without concrete examples.",SMB,2026-04-11
+22,TICKET,"Upload succeeded but no clusters appeared until we manually reran processing.",Enterprise,2026-04-12
+23,SURVEY,"Trend spikes are useful. Add anomaly labels for sudden sentiment drops.",Mid-Market,2026-04-12
+24,REVIEW,"We need better mobile layout for quick triage during incidents.",SMB,2026-04-13
+25,TICKET,"Webhook retries are inconsistent and we lose some ticket events.",Enterprise,2026-04-13
+26,SURVEY,"Please let me pin important themes at the top of dashboard.",SMB,2026-04-14
+27,REVIEW,"Cluster naming is decent but still too technical for exec reporting.",Mid-Market,2026-04-14
+28,TRANSCRIPT,"Customers in healthcare want HIPAA-friendly export controls.",Enterprise,2026-04-14
+29,TICKET,"Search response time is over 8 seconds on larger accounts.",Enterprise,2026-04-15
+30,REVIEW,"Really like the evidence panel. It helps us defend roadmap decisions.",SMB,2026-04-15
+31,SURVEY,"Please surface themes by ARR impact, not just count.",Enterprise,2026-04-15
+32,TICKET,"The date filter defaults to this month, but we need last 90 days by default.",Mid-Market,2026-04-16
+33,REVIEW,"A spike alert triggered correctly after our release. Nice feature.",SMB,2026-04-16
+34,TRANSCRIPT,"Support agents said quote snippets are too short and lose context.",Enterprise,2026-04-16
+35,TICKET,"CSV parser breaks when comments include line breaks.",SMB,2026-04-17
+36,SURVEY,"Need a way to exclude internal test customer accounts from analysis.",Mid-Market,2026-04-17
+37,REVIEW,"The cluster trend line is hard to read when there are many themes.",SMB,2026-04-17
+38,TICKET,"Users with viewer role cannot open exported briefs.",Enterprise,2026-04-18
+39,TRANSCRIPT,"We want to map Zendesk tags into customer segments automatically.",Enterprise,2026-04-18
+40,SURVEY,"Please include source links directly inside each evidence card.",Mid-Market,2026-04-18
+41,REVIEW,"The app crashed once during bulk upload, but worked after retry.",SMB,2026-04-19
+42,TICKET,"Need multilingual sentiment support for Spanish and German feedback.",Enterprise,2026-04-19
+43,SURVEY,"Add saved views for recurring research reviews.",SMB,2026-04-19
+44,REVIEW,"The confidence badge helps, but we need confidence over time too.",Mid-Market,2026-04-20
+45,TICKET,"API token rotation disconnected our ingestion job unexpectedly.",Enterprise,2026-04-20
+46,TRANSCRIPT,"Product managers asked for side-by-side compare of two themes.",Mid-Market,2026-04-20
+47,SURVEY,"Would like keyboard shortcuts for quick cluster triage.",SMB,2026-04-21
+48,REVIEW,"Great progress. Dashboard is now faster and easier to navigate.",SMB,2026-04-21
+49,TICKET,"Uploads from S3 integration show duplicate records.",Enterprise,2026-04-21
+50,TRANSCRIPT,"Several users requested alerting when a theme crosses threshold.",Enterprise,2026-04-22
+51,SURVEY,"Need to annotate quotes before sharing externally.",Mid-Market,2026-04-22
+52,REVIEW,"Filtering by segment sometimes resets when page refreshes.",SMB,2026-04-22
+53,TICKET,"Jobs stuck in pending state unless we manually trigger run endpoint.",Enterprise,2026-04-23
+54,SURVEY,"Top themes widget should show percent change week-over-week.",SMB,2026-04-23
+55,REVIEW,"Feature request: compare sentiment by source type.",Mid-Market,2026-04-23
+56,TICKET,"Need audit log for cluster rename actions.",Enterprise,2026-04-24
+57,TRANSCRIPT,"The team loves seeing raw quotes next to summary statements.",SMB,2026-04-24
+58,SURVEY,"Please flag outlier comments that do not fit any cluster well.",Mid-Market,2026-04-24
+59,REVIEW,"Export markdown has minor formatting issues in numbered lists.",SMB,2026-04-25
+60,TICKET,"Login issue theme should merge with auth redirect cluster automatically.",Enterprise,2026-04-25

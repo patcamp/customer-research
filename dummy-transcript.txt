@@ -1,0 +1,30 @@
+[Customer] We like the cluster summaries, but evidence should be easier to scan by segment.
+[Customer] The weekly "what changed" panel helped us spot a spike in login complaints.
+[Customer] Exported briefs look good, but we need PDF and Notion formats.
+[Customer] Uploading call transcripts is smooth. CSV ingestion sometimes fails on large files.
+[Customer] Please add merge and split controls that actually update cluster assignments.
+[Customer] Search results miss synonyms. "slow" and "laggy" should land in the same theme.
+[Customer] The trend chart is useful, especially for enterprise accounts in EMEA.
+[Customer] We need confidence scores explained so stakeholders trust the output.
+[Customer] Rename cluster from list view is great. We want bulk rename too.
+[Customer] Sentiment looked more negative this week due to SSO login loops.
+[Customer] Billing-related tickets are rising and mostly affect enterprise plans.
+[Customer] We need to track which clusters are linked to churned customers.
+[Customer] The quote list should have better pagination for large volumes.
+[Customer] Can we filter insights by region and product line together?
+[Customer] Theme labels should avoid jargon and use plain customer language.
+[Customer] We want an easy way to merge duplicate themes after each import.
+[Customer] Search works better now, but phrase matching still misses context.
+[Customer] A few tickets were mis-clustered because short comments lacked detail.
+[Customer] Add alerting when negative sentiment jumps by more than 20 percent.
+[Customer] Would love scheduled weekly exports sent to our research Slack channel.
+[Customer] It is helpful when evidence cards show exact upload source file names.
+[Customer] Our CX team needs segment-level trend lines in the main dashboard.
+[Customer] We need support for NPS comment imports with score metadata.
+[Customer] Some transcripts include speaker labels; keep those in evidence view.
+[Customer] Better duplicate detection would prevent double-counting repeated tickets.
+[Customer] We present these briefs to leadership, so confidence and citations are critical.
+[Customer] Feature request themes should be separated from pain-point themes by default.
+[Customer] We need to exclude spam and bot-generated reviews from analysis.
+[Customer] Historical backfill worked, but processing took longer than expected.
+[Customer] Overall this tool is saving us hours compared to spreadsheet tagging.
